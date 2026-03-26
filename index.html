@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan 2026 — Family Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vermillion: #C53D43;
+            --vermillion-light: #E8656B;
+            --gold: #B8860B;
+            --gold-light: #DAA520;
+            --cream: #FAF6F0;
+            --cream-dark: #F0EBE3;
+            --charcoal: #2C2C2C;
+            --charcoal-light: #4A4A4A;
+            --ink: #1A1A1A;
+            --sage: #7A8B6F;
+            --sage-light: #A3B496;
+            --blush: #F2D7D5;
+            --sky: #6B8FA3;
+            --paper: #FFFEF9;
+            --disney-blue: #1B4B8A;
+            --disney-purple: #5C3D8F;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(175deg, #2C2C2C 0%, #1A1A1A 40%, #2C1A1A 70%, var(--vermillion) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(197, 61, 67, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(184, 134, 11, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            width: 12px; height: 12px;
+            background: radial-gradient(ellipse at 30% 30%, #FFD4D6, #F2A5A8);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0; z-index: 2;
+            animation: fall linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @keyframes fall {
+            0% { opacity: 0; transform: translateY(-10vh) rotate(0deg) translateX(0); }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(110vh) rotate(720deg) translateX(100px); }
+        }
+
+        .hero-content { position: relative; z-index: 3; padding: 2rem; }
+
+        .hero-kanji {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.06);
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            z-index: 0;
+            letter-spacing: 0.3em;
+            user-select: none;
+        }
+
+        .hero-eyebrow {
+            font-weight: 500; font-size: 0.8rem;
+            letter-spacing: 0.35em; text-transform: uppercase;
+            color: var(--vermillion-light);
+            margin-bottom: 1.5rem;
+            opacity: 0; animation: fadeUp 1s ease 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300; color: var(--paper);
+            line-height: 1.05; letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            opacity: 0; animation: fadeUp 1s ease 0.5s forwards;
+        }
+
+        .hero h1 em { font-style: italic; color: var(--vermillion-light); }
+
+        .hero-sub {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 300; color: rgba(255,255,255,0.5);
+            letter-spacing: 0.15em; margin-bottom: 0.5rem;
+            opacity: 0; animation: fadeUp 1s ease 0.7s forwards;
+        }
+
+        .hero-dates {
+            font-size: 0.85rem; font-weight: 400;
+            color: rgba(255,255,255,0.35);
+            letter-spacing: 0.1em; margin-bottom: 3rem;
+            opacity: 0; animation: fadeUp 1s ease 0.8s forwards;
+        }
+
+        .hero-stats {
+            display: flex; gap: 3rem;
+            justify-content: center; flex-wrap: wrap;
+            opacity: 0; animation: fadeUp 1s ease 0.9s forwards;
+        }
+
+        .hero-stat { text-align: center; }
+        .hero-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem; font-weight: 300;
+            color: var(--paper); line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 0.7rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: rgba(255,255,255,0.4);
+            margin-top: 0.3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%;
+            transform: translateX(-50%); z-index: 3;
+            display: flex; flex-direction: column;
+            align-items: center; gap: 0.5rem;
+            opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: rgba(255,255,255,0.3);
+        }
+
+        .scroll-line {
+            width: 1px; height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ NAV ============ */
+        .nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(250, 246, 240, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 0.8rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center;
+            justify-content: space-between; gap: 1rem;
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem; font-weight: 500;
+            color: var(--ink); white-space: nowrap;
+        }
+
+        .nav-brand span { color: var(--vermillion); }
+
+        .nav-links {
+            display: flex; gap: 0.3rem; flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-size: 0.72rem; font-weight: 500;
+            letter-spacing: 0.05em;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 100px;
+            background: transparent;
+            color: var(--charcoal-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--paper);
+        }
+
+        /* ============ MAIN ============ */
+        .main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem 6rem;
+        }
+
+        .section-header {
+            text-align: center; margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 300; color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 0.9rem; color: var(--charcoal-light);
+            font-weight: 300; max-width: 500px;
+            margin: 0 auto; line-height: 1.6;
+        }
+
+        /* ============ TIMELINE ============ */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--vermillion), var(--gold), var(--sage), var(--disney-blue), var(--vermillion));
+            border-radius: 2px;
+        }
+
+        /* ============ DAY CARD ============ */
+        .day {
+            position: relative;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .day.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .day-dot {
+            position: absolute;
+            left: -2.55rem; top: 1.8rem;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--vermillion);
+            border: 3px solid var(--cream);
+            box-shadow: 0 0 0 2px var(--vermillion);
+            z-index: 2;
+        }
+
+        .day-card {
+            background: var(--paper);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .day-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .day-card::before {
+            content: '';
+            display: block;
+            height: 3px;
+        }
+
+        .day-top {
+            padding: 1.5rem 1.8rem 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .day-date-group { flex: 1; min-width: 200px; }
+
+        .day-label {
+            font-size: 0.65rem; font-weight: 600;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--vermillion); margin-bottom: 0.2rem;
+        }
+
+        .day-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem; font-weight: 500;
+            color: var(--ink); line-height: 1.2;
+        }
+
+        .day-badges {
+            display: flex; gap: 0.4rem;
+            flex-wrap: wrap; align-self: center;
+        }
+
+        .badge {
+            font-size: 0.6rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 0.25rem 0.65rem; border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .badge-travel { background: #E3F2FD; color: #1565C0; }
+        .badge-explore { background: #E8F5E9; color: #2E7D32; }
+        .badge-disney { background: #EDE7F6; color: var(--disney-purple); }
+        .badge-daytrip { background: #FFF3E0; color: #E65100; }
+        .badge-transport { background: var(--cream-dark); color: var(--charcoal-light); }
+
+        .day-body { padding: 1rem 1.8rem 1.5rem; }
+
+        .day-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .day-block {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem 0;
+        }
+
+        .day-block + .day-block {
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .day-block-time {
+            flex-shrink: 0;
+            width: 80px;
+            padding-top: 2px;
+        }
+
+        .day-block-period {
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--vermillion);
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .day[data-theme="travel"] .day-block-period { color: var(--sky); }
+        .day[data-theme="daytrip"] .day-block-period { color: var(--sage); }
+        .day[data-theme="disney"] .day-block-period { color: var(--disney-purple); }
+
+        .day-block-clock {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--charcoal-light);
+            opacity: 0.7;
+        }
+
+        .day-block-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .day-block-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .day-block-items li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--charcoal-light);
+            font-weight: 300;
+        }
+
+        .day-block-items li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .day-block-items li:last-child { margin-bottom: 0; }
+
+        .day-block-items li strong {
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .day-transport {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            padding: 0.6rem 0.9rem;
+            background: var(--cream-dark);
+            border-radius: 8px;
+            font-size: 0.78rem;
+            color: var(--charcoal-light);
+            line-height: 1.5;
+        }
+
+        .day-transport-icon {
+            flex-shrink: 0;
+            margin-top: 1px;
+            opacity: 0.5;
+        }
+
+        .day-transport-label {
+            font-weight: 600;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--charcoal);
+            margin-right: 0.2rem;
+        }
+
+        .day-note {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            background: #FFF8E1;
+            border-left: 2px solid var(--gold);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.78rem;
+            color: var(--gold);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .map-link {
+            color: var(--vermillion);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted rgba(197, 61, 67, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .map-link:hover {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
+            border-bottom-style: solid;
+        }
+
+        .map-link::after {
+            content: ' \u2197';
+            font-size: 0.7em;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 480px) {
+            .day-block { flex-direction: column; gap: 0.3rem; }
+            .day-block-time { width: auto; }
+        }
+
+        /* ============ THEME VARIATIONS ============ */
+        .day[data-theme="travel"] .day-dot { background: var(--sky); box-shadow: 0 0 0 2px var(--sky); }
+        .day[data-theme="travel"] .day-card::before { background: linear-gradient(90deg, var(--sky), #90CAF9); }
+        .day[data-theme="travel"] .day-label { color: var(--sky); }
+
+        .day[data-theme="explore"] .day-dot { background: var(--vermillion); box-shadow: 0 0 0 2px var(--vermillion); }
+        .day[data-theme="explore"] .day-card::before { background: linear-gradient(90deg, var(--vermillion), var(--gold)); }
+
+        .day[data-theme="daytrip"] .day-dot { background: var(--sage); box-shadow: 0 0 0 2px var(--sage); }
+        .day[data-theme="daytrip"] .day-card::before { background: linear-gradient(90deg, var(--sage), var(--sage-light)); }
+        .day[data-theme="daytrip"] .day-label { color: var(--sage); }
+
+        .day[data-theme="disney"] .day-dot { background: var(--disney-purple); box-shadow: 0 0 0 2px var(--disney-purple); }
+        .day[data-theme="disney"] .day-card::before { background: linear-gradient(90deg, var(--disney-blue), var(--disney-purple)); }
+        .day[data-theme="disney"] .day-label { color: var(--disney-purple); }
+
+        /* ============ SUMMARY ============ */
+        .summary {
+            margin-top: 4rem; padding: 3rem;
+            background: var(--ink); border-radius: 20px;
+            color: var(--paper); text-align: center;
+        }
+
+        .summary h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem; font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem; max-width: 700px; margin: 0 auto;
+        }
+
+        .summary-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem; font-weight: 300;
+            color: var(--vermillion-light);
+        }
+
+        .summary-label {
+            font-size: 0.68rem; letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4); margin-top: 0.2rem;
+        }
+
+        .footer {
+            text-align: center; padding: 3rem 2rem;
+            font-size: 0.75rem; color: rgba(0,0,0,0.3);
+            letter-spacing: 0.1em;
+        }
+
+        .footer span { font-family: 'Noto Serif JP', serif; }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .nav-inner { flex-direction: column; gap: 0.6rem; }
+            .nav-links { gap: 0.3rem; }
+            .timeline { padding-left: 2.2rem; }
+            .day-dot { left: -1.75rem; }
+            .day-top { padding: 1.2rem 1.3rem 0; }
+            .day-body { padding: 0.8rem 1.3rem 1.2rem; }
+            .hero-stats { gap: 2rem; }
+            .summary { padding: 2rem 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.5rem; }
+            .timeline { padding-left: 1.8rem; }
+            .day-dot { left: -1.35rem; width: 10px; height: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+    <div class="hero-kanji">日本の旅</div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">The Minato &middot; Tran Family</p>
+        <h1>Japan <em>2026</em></h1>
+        <p class="hero-sub">東京の冒険</p>
+        <p class="hero-dates">May 17 — May 28, 2026</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">12</div>
+                <div class="hero-stat-label">Days</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">3</div>
+                <div class="hero-stat-label">Cities</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">3</div>
+                <div class="hero-stat-label">Disney Days</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">9</div>
+                <div class="hero-stat-label">People</div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <span>Explore</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <div class="nav-brand">Japan <span>2026</span></div>
+        <div class="nav-links">
+            <a class="nav-link active" href="#" data-filter="all">All Days</a>
+            <a class="nav-link" href="#" data-filter="travel">Travel</a>
+            <a class="nav-link" href="#" data-filter="explore">Tokyo</a>
+            <a class="nav-link" href="#" data-filter="daytrip">Day Trips</a>
+            <a class="nav-link" href="#" data-filter="disney">Disney</a>
+        </div>
+    </div>
+</nav>
+
+<main class="main">
+    <div class="section-header">
+        <h2>Day by Day</h2>
+        <p>Your complete family itinerary — from Vancouver to Tokyo and back</p>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+
+    <div class="summary">
+        <h3>Trip at a Glance</h3>
+        <div class="summary-grid">
+            <div><div class="summary-num">12</div><div class="summary-label">Days</div></div>
+            <div><div class="summary-num">3</div><div class="summary-label">Disney Parks</div></div>
+            <div><div class="summary-num">3</div><div class="summary-label">Hotels</div></div>
+            <div><div class="summary-num">2</div><div class="summary-label">Day Trips</div></div>
+            <div><div class="summary-num">9</div><div class="summary-label">Travelers</div></div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <span>日本</span> &mdash; Minato &middot; Tran Family Trip 2026 &mdash; Made with love
+</footer>
+
+<script>
+// Helper: wraps text in a Google Maps link
+function m(name, query) {
+    return `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener" class="map-link">${name}</a>`;
+}
+
+const days = [
+    {
+        day: 0, date: "Sunday, May 17", label: "Day 0 — Pre-Departure",
+        theme: "travel", badges: ["travel"],
+        blocks: [
+            { period: "Morning", time: "10:55 AM", items: [
+                "Take the <strong>10:55 AM ferry</strong> to Vancouver"
+            ]},
+            { period: "Evening", items: [
+                "Megan & Danny stay at <strong>Karen's</strong>",
+                "Others stay at hotel near airport"
+            ]}
+        ],
+        transport: null,
+        notes: "Bring ferry reservation certificate. Complete pre-customs online and have QR code ready."
+    },
+    {
+        day: 1, date: "Monday, May 18", label: "Day 1 — Departure",
+        theme: "travel", badges: ["travel"],
+        blocks: [
+            { period: "Afternoon", time: "12:45 PM", items: [
+                `Arrive at ${m("YVR", "Vancouver International Airport")} by 12:45 PM (4 hours early)`,
+                "<strong>Park N Fly</strong> booked — use app on Danny's phone"
+            ]},
+            { period: "Departure", time: "4:45 PM", items: [
+                "Flight departs at <strong>4:45 PM</strong>"
+            ]}
+        ],
+        transport: "Park N Fly shuttle to YVR",
+        notes: null
+    },
+    {
+        day: 2, date: "Tuesday, May 19", label: "Day 2 — Arrival in Tokyo",
+        theme: "travel", badges: ["travel"],
+        blocks: [
+            { period: "Evening", time: "7:00 PM", items: [
+                "Arrive in <strong>Tokyo</strong> at 7 PM",
+                `Private transfer to ${m("Hotel Mimaru Ueno", "MIMARU Tokyo Ueno")} `,
+                "Settle in and rest after the long flight"
+            ]}
+        ],
+        transport: "Private transfer booked through Klook — update via app if running late",
+        notes: "3 rooms booked — Karen Minato (2 ppl), David Minato (3 ppl), Danny Tran (4 ppl)."
+    },
+    {
+        day: 3, date: "Wednesday, May 20", label: "Day 3 — Ueno Exploration",
+        theme: "explore", badges: ["explore"],
+        blocks: [
+            { period: "Morning", items: [
+                "Breakfast & purchase snacks for the day",
+                "Take out additional <strong>yen</strong>",
+                `Visit ${m("Ueno Park", "Ueno Park, Tokyo")} & ${m("National Museum of Nature & Science", "National Museum of Nature and Science, Tokyo")}`
+            ]},
+            { period: "Lunch", items: [
+                `${m("EVERYONE's Cafe", "EVERYONEs Cafe Ueno Park")} in the park (has kids menu) or nearby`
+            ]},
+            { period: "Afternoon", items: [
+                `Rest at hotel if tired, or visit ${m("Ueno Zoo", "Ueno Zoological Gardens, Tokyo")}`
+            ]},
+            { period: "Evening", items: [
+                `Dinner at ${m("Ameyoko Market", "Ameyoko Market, Ueno, Tokyo")} (casual eats)`,
+                "Pharmacy run",
+                "Stock up on snacks & drinks for tomorrow's Mt. Fuji tour"
+            ]}
+        ],
+        transport: "Walking — stay in the Ueno area",
+        notes: "Ueno Zoo: 9:30 AM–5 PM. Science Museum: 9 AM–5 PM (last ticket at 4 PM). Tickets ~$5–6 each."
+    },
+    {
+        day: 4, date: "Thursday, May 21", label: "Day 4 — Mt. Fuji Day Trip",
+        theme: "daytrip", badges: ["daytrip"],
+        blocks: [
+            { period: "Morning", time: "8:00 AM", items: [
+                "Pickup from hotel at <strong>8 AM</strong>",
+                `Day trip to ${m("Mt. Fuji", "Mount Fuji, Japan")}`
+            ]},
+            { period: "Return", time: "~6:00 PM", items: [
+                "Back at hotel by 6 PM",
+                "Dinner near hotel"
+            ]},
+            { period: "Evening", items: [
+                `Optional: ${m("Sensoji Temple", "Sensoji Temple, Asakusa, Tokyo")} illuminated at 6 PM (shops close at 7 PM — peaceful for photos)`,
+                `Walk along ${m("Sumida River", "Sumida River, Tokyo")} for views of Tokyo Skytree`,
+                `Visit 24/7 ${m("Don Quijote", "Don Quijote Ueno, Tokyo")}`
+            ]}
+        ],
+        transport: "Private van — Hire Taxi Japan",
+        notes: "Pack a day bag with water & snacks for the Fuji trip."
+    },
+    {
+        day: 5, date: "Friday, May 22", label: "Day 5 — Kamakura",
+        theme: "daytrip", badges: ["daytrip"],
+        blocks: [
+            { period: "Morning", items: [
+                `${m("Sensoji Temple", "Sensoji Temple, Asakusa, Tokyo")} (if not visited yet) or ${m("Nezu", "Nezu, Bunkyo, Tokyo")} cat town`,
+                "Leave for Kamakura around <strong>10:30/11 AM</strong>"
+            ]},
+            { period: "Lunch", time: "~12:00 PM", items: [
+                "Arrive Kamakura ~12/12:30",
+                `Lunch at ${m("Komachi Street", "Komachi Street, Kamakura")} near Kamakura Station`
+            ]},
+            { period: "Afternoon", items: [
+                `${m("Hokokuji Temple", "Hokokuji Temple, Kamakura")} — Bamboo Grove`,
+                `Walk to ${m("Hasedera Temple", "Hase-dera Temple, Kamakura")} (45 min visit)`,
+                `Walk to ${m("Great Buddha", "Kotoku-in Great Buddha, Kamakura")} (Kamakura Daibutsu) — 10 min`,
+                "Check into <strong>Airbnb</strong> after 3 PM"
+            ]},
+            { period: "Sunset", time: "~5:30 PM", items: [
+                `${m("Koshigoe Beach", "Koshigoe Beach, Kamakura")} for sunset (5 min walk from Airbnb)`,
+                "Get takeaway and eat at the Airbnb"
+            ]}
+        ],
+        transport: `${m("Ueno Station", "Ueno Station, Tokyo")} → JR Ueno-Tokyo Line or Yamanote to Tokyo Station → JR Yokosuka Line to ${m("Kamakura", "Kamakura Station")} (~1 hr 15 min)`,
+        notes: null
+    },
+    {
+        day: 6, date: "Saturday, May 23", label: "Day 6 — Enoshima & Return",
+        theme: "daytrip", badges: ["daytrip"],
+        blocks: [
+            { period: "Morning", time: "by 10 AM", items: [
+                "<strong>Check out of Airbnb by 10 AM</strong> (strict!)",
+                "Head toward Enoshima",
+                `Stop at ${m("Shonan-Enoshima Station", "Shonan-Enoshima Station")} to watch the hanging train`
+            ]},
+            { period: "Midday", items: [
+                `Visit ${m("Enoshima Aquarium", "Enoshima Aquarium, Fujisawa")}`,
+                "Lunch near Enoshima or Kamakura Station"
+            ]},
+            { period: "Afternoon", items: [
+                "Head back to <strong>Ueno</strong>"
+            ]},
+            { period: "Evening", items: [
+                `Dinner at ${m("Ameyoko Market", "Ameyoko Market, Ueno, Tokyo")} or a food court`,
+                "Convenience store & pharmacy wandering"
+            ]}
+        ],
+        transport: "Train from Kamakura area back to Ueno",
+        notes: null
+    },
+    {
+        day: 7, date: "Sunday, May 24", label: "Day 7 — Tokyo Tour & Shopping",
+        theme: "explore", badges: ["explore"],
+        blocks: [
+            { period: "Morning", time: "9 AM – 1 PM", items: [
+                "<strong>Private walking tour</strong> (9 AM–1 PM)"
+            ]},
+            { period: "Lunch", items: [
+                "Lunch after tour"
+            ]},
+            { period: "Afternoon", items: [
+                `${m("Tokyo Solamachi Mall", "Tokyo Solamachi")} — Uniqlo, Loft, Pokemon Center (hours 10–9, 30 min transit or 15 min taxi)`,
+                `${m("Ueno Marui Department Store", "Marui Ueno, Tokyo")} — Muji, Loft, Capsule toy store (12 min walk from hotel)`
+            ]}
+        ],
+        transport: "Walking tour + transit/taxi to mall",
+        notes: null
+    },
+    {
+        day: 8, date: "Monday, May 25", label: "Day 8 — Disney Eve",
+        theme: "disney", badges: ["disney"],
+        blocks: [
+            { period: "Morning", items: [
+                `Morning activity — possibly ${m("Gotokuji Temple", "Gotokuji Temple, Setagaya, Tokyo")} (cat shrine)`,
+                "Have <strong>Mimaru hold suitcases</strong>"
+            ]},
+            { period: "Afternoon", time: "2:30 PM", items: [
+                "Private transfer to Disney hotel at <strong>2:30 PM</strong>",
+                "Check in ~3 PM and get vacation package",
+                "Eat from hotel convenience store (skip full park meal)"
+            ]},
+            { period: "Evening", time: "5:00 PM", items: [
+                `Line up at <strong>4:30</strong> for 5 PM entry to ${m("Tokyo DisneySea", "Tokyo DisneySea")}`,
+                "Take monorail to park",
+                "Enjoy snacks, rides & <strong>night show</strong>"
+            ]}
+        ],
+        transport: "Private transfer booked through Klook",
+        notes: "5 PM Disney tickets on the Disney App."
+    },
+    {
+        day: 9, date: "Tuesday, May 26", label: "Day 9 — Tokyo Disneyland",
+        theme: "disney", badges: ["disney"],
+        blocks: [
+            { period: "Early", time: "6:50 AM", items: [
+                "Breakfast at <strong>6:50 AM</strong>"
+            ]},
+            { period: "Morning", time: "7:30 AM", items: [
+                "Line up for <strong>Happy Entry</strong> at 7:30/7:45"
+            ]},
+            { period: "All Day", items: [
+                `Full day at ${m("Tokyo Disneyland", "Tokyo Disneyland")}`,
+                `Stay at ${m("Tokyo Disneyland Hotel", "Tokyo Disneyland Hotel")}`
+            ]}
+        ],
+        transport: "Monorail / walking within resort",
+        notes: null
+    },
+    {
+        day: 10, date: "Wednesday, May 27", label: "Day 10 — DisneySea",
+        theme: "disney", badges: ["disney"],
+        blocks: [
+            { period: "Early", time: "6:50 AM", items: [
+                "Breakfast at <strong>6:50 AM</strong>"
+            ]},
+            { period: "Morning", items: [
+                `Bring bags to front desk — transferred to ${m("Toy Story Hotel", "Toy Story Hotel, Tokyo Disney Resort")}`,
+                "Get <strong>proof of stay</strong> for Fantasy Springs exit"
+            ]},
+            { period: "All Day", items: [
+                `Full day at ${m("Tokyo DisneySea", "Tokyo DisneySea")}`,
+                `Stay at ${m("Toy Story Hotel", "Toy Story Hotel, Tokyo Disney Resort")}`
+            ]}
+        ],
+        transport: "Monorail within resort",
+        notes: null
+    },
+    {
+        day: 11, date: "Thursday, May 28", label: "Day 11 — Departure",
+        theme: "travel", badges: ["travel"],
+        blocks: [
+            { period: "Morning", time: "8:40 AM", items: [
+                "Breakfast at <strong>8:40 AM</strong>"
+            ]},
+            { period: "Midday", time: "by 12 PM", items: [
+                `Check out of ${m("Toy Story Hotel", "Toy Story Hotel, Tokyo Disney Resort")} by noon`,
+                "Have hotel hold bags",
+                `Explore area or take transit (15 min) to ${m("Ikspiari Mall", "Ikspiari, Maihama, Urayasu, Chiba")}`
+            ]},
+            { period: "Evening", time: "6:00 PM", items: [
+                `Be at ${m("Narita Airport", "Narita International Airport")} by <strong>6 PM</strong>`,
+                "Flight departs at <strong>9:55 PM</strong>"
+            ]},
+            { period: "Arrival", time: "2:50 PM", items: [
+                "Arrive Vancouver at <strong>2:50 PM</strong>",
+                "Take <strong>8:15 PM ferry</strong> home"
+            ]}
+        ],
+        transport: "Limo bus from hotel to Narita Airport",
+        notes: "Book limo bus in advance!"
+    }
+];
+
+const badgeLabels = {
+    travel: { text: "Travel Day", cls: "badge-travel" },
+    explore: { text: "Explore Tokyo", cls: "badge-explore" },
+    disney: { text: "Disney", cls: "badge-disney" },
+    daytrip: { text: "Day Trip", cls: "badge-daytrip" }
+};
+
+const timeline = document.getElementById('timeline');
+let activeFilter = 'all';
+
+function renderTimeline(filter = 'all') {
+    timeline.innerHTML = '';
+    const filtered = filter === 'all' ? days : days.filter(d => d.theme === filter);
+
+    filtered.forEach((d, i) => {
+        const el = document.createElement('div');
+        el.className = 'day';
+        el.dataset.theme = d.theme;
+
+        const badges = d.badges.map(b => {
+            const info = badgeLabels[b];
+            return `<span class="badge ${info.cls}">${info.text}</span>`;
+        }).join('');
+
+        const blocksHtml = d.blocks.map(block => `
+            <div class="day-block">
+                <div class="day-block-time">
+                    <div class="day-block-period">${block.period}</div>
+                    ${block.time ? `<div class="day-block-clock">${block.time}</div>` : ''}
+                </div>
+                <div class="day-block-content">
+                    <ul class="day-block-items">
+                        ${block.items.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+        `).join('');
+
+        let transportHtml = '';
+        if (d.transport) {
+            transportHtml = `
+                <div class="day-transport">
+                    <div class="day-transport-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <div><span class="day-transport-label">Getting there:</span> ${d.transport}</div>
+                </div>`;
+        }
+
+        const noteHtml = d.notes ? `<div class="day-note">${d.notes}</div>` : '';
+
+        el.innerHTML = `
+            <div class="day-dot"></div>
+            <div class="day-card">
+                <div class="day-top">
+                    <div class="day-date-group">
+                        <div class="day-label">${d.label}</div>
+                        <div class="day-date">${d.date}</div>
+                    </div>
+                    <div class="day-badges">${badges}</div>
+                </div>
+                <div class="day-body">
+                    <div class="day-blocks">${blocksHtml}</div>
+                    ${transportHtml}
+                    ${noteHtml}
+                </div>
+            </div>
+        `;
+
+        timeline.appendChild(el);
+        setTimeout(() => observer.observe(el), 10);
+    });
+}
+
+// Scroll observer
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+// Filters
+document.querySelector('.nav-links').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!e.target.classList.contains('nav-link')) return;
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    e.target.classList.add('active');
+    renderTimeline(e.target.dataset.filter);
+});
+
+// Petals
+(function createPetals() {
+    const hero = document.getElementById('hero');
+    for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (6 + Math.random() * 8) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        const size = (8 + Math.random() * 10) + 'px';
+        p.style.width = size; p.style.height = size;
+        hero.appendChild(p);
+    }
+})();
+
+renderTimeline();
+</script>
+
+</body>
+</html>
