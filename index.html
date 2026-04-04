@@ -484,6 +484,40 @@
             line-height: 1.5;
         }
 
+        .day-food {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            background: var(--cream-dark);
+            border-radius: 8px;
+        }
+        .day-food-label {
+            font-size: 0.63rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--charcoal-light);
+            margin-bottom: 0.5rem;
+        }
+        .day-food-picks { display: flex; flex-direction: column; gap: 0.45rem; }
+        .day-food-pick {
+            display: flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            flex-wrap: wrap;
+        }
+        .day-food-pick a {
+            font-weight: 600;
+            color: var(--vermillion);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(197, 61, 67, 0.3);
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .day-food-pick a:hover { border-bottom-color: var(--vermillion); border-bottom-style: solid; }
+        .day-food-pick-desc { color: var(--charcoal-light); }
+
         .map-link {
             color: var(--vermillion);
             text-decoration: none;
@@ -702,7 +736,12 @@ const days = [
             ]}
         ],
         transport: "Private transfer booked through Klook — update via app if running late",
-        notes: "3 rooms booked — Karen Minato (2 ppl), David Minato (3 ppl), Danny Tran (4 ppl)."
+        notes: "3 rooms booked — Karen Minato (2 ppl), David Minato (3 ppl), Danny Tran (4 ppl).",
+        food: [
+            { name: "Izuei Honten", desc: "Tokyo's oldest unagi (eel over rice) restaurant, founded 300+ years ago beside Ueno Park", url: "https://maps.google.com/?q=Izuei+Honten+Ueno+Tokyo" },
+            { name: "Yakiniku Ueno Taishoen", desc: "Beloved yakiniku grill institution in Ueno since 1962 — fun cook-your-own-meat experience", url: "https://maps.google.com/?q=Yakiniku+Ueno+Taishoen+Tokyo" },
+            { name: "Cona Ueno", desc: "Wood-fired pizzas (30+ varieties) at ¥550 each — one of the best-value spots near Ueno Station", url: "https://maps.google.com/?q=Cona+Ueno+Tokyo" }
+        ]
     },
     {
         day: 3, date: "Wednesday, May 20", label: "Day 3 — Ueno Exploration",
@@ -726,7 +765,12 @@ const days = [
             ]}
         ],
         transport: "Walking — stay in the Ueno area",
-        notes: "Ueno Zoo: 9:30 AM–5 PM. Science Museum: 9 AM–5 PM (last ticket at 4 PM). Tickets ~$5–6 each."
+        notes: "Ueno Zoo: 9:30 AM–5 PM. Science Museum: 9 AM–5 PM (last ticket at 4 PM). Tickets ~$5–6 each.",
+        food: [
+            { name: "Izuei Honten", desc: "Tokyo's oldest unagi (eel over rice) restaurant, founded 300+ years ago beside Ueno Park", url: "https://maps.google.com/?q=Izuei+Honten+Ueno+Tokyo" },
+            { name: "Yakiniku Ueno Taishoen", desc: "Beloved yakiniku grill institution in Ueno since 1962 — fun cook-your-own-meat experience", url: "https://maps.google.com/?q=Yakiniku+Ueno+Taishoen+Tokyo" },
+            { name: "Cona Ueno", desc: "Wood-fired pizzas (30+ varieties) at ¥550 each — one of the best-value spots near Ueno Station", url: "https://maps.google.com/?q=Cona+Ueno+Tokyo" }
+        ]
     },
     {
         day: 4, date: "Thursday, May 21", label: "Day 4 — Mt. Fuji Day Trip",
@@ -747,7 +791,12 @@ const days = [
             ]}
         ],
         transport: "Private van — Hire Taxi Japan",
-        notes: "Pack a day bag with water & snacks for the Fuji trip."
+        notes: "Pack a day bag with water & snacks for the Fuji trip.",
+        food: [
+            { name: "Hoto Fudo", desc: "Most iconic restaurant near Kawaguchiko — thick flat noodles in miso broth with pumpkin, the regional dish of Yamanashi", url: "https://maps.google.com/?q=Hoto+Fudo+Kawaguchiko+Yamanashi" },
+            { name: "Sanrokuen", desc: "150-year-old thatched farmhouse with open charcoal irori hearth — grill your own skewers over the fire", url: "https://maps.google.com/?q=Sanrokuen+Kawaguchiko+Yamanashi" },
+            { name: "La Luce", desc: "Italian trattoria near Kawaguchiko Station with lava-stone pizza and wagyu — great family option", url: "https://maps.google.com/?q=La+Luce+Kawaguchiko+Yamanashi" }
+        ]
     },
     {
         day: 5, date: "Friday, May 22", label: "Day 5 — Kamakura",
@@ -773,7 +822,12 @@ const days = [
             ]}
         ],
         transport: `${m("Ueno Station", "Ueno Station, Tokyo")} → JR Ueno-Tokyo Line or Yamanote to Tokyo Station → JR Yokosuka Line to ${m("Kamakura", "Kamakura Station")} (~1 hr 15 min)`,
-        notes: null
+        notes: null,
+        food: [
+            { name: "Nakamura-an", desc: "Handmade soba on Komachi Street since 1964 — fresh buckwheat noodles made daily with live demos", url: "https://maps.google.com/?q=Nakamura-an+Kamakura+Kanagawa" },
+            { name: "Raitei", desc: "Classic kaiseki cuisine set in a beautiful traditional garden near the Great Buddha area", url: "https://maps.google.com/?q=Raitei+Kamakura+Kanagawa" },
+            { name: "Minemoto", desc: "Generous soba and Japanese cuisine near Tsurugaoka Hachimangu on Komachi Street — accessible prices", url: "https://maps.google.com/?q=Minemoto+Kamakura+Kanagawa" }
+        ]
     },
     {
         day: 6, date: "Saturday, May 23", label: "Day 6 — Enoshima & Return",
@@ -797,7 +851,12 @@ const days = [
             ]}
         ],
         transport: "Train from Kamakura area back to Ueno",
-        notes: null
+        notes: null,
+        food: [
+            { name: "Tobiccho", desc: "Enoshima's most famous shirasu (whitebait) restaurant — giant kakiage-don tempura rice bowls with fresh seafood", url: "https://maps.google.com/?q=Tobiccho+Enoshima+Fujisawa+Kanagawa" },
+            { name: "Enoshima Koya", desc: "Family-run spot near the station with same-day fresh sashimi, fish rice bowls, and sea views", url: "https://maps.google.com/?q=Enoshima+Koya+Fujisawa+Kanagawa" },
+            { name: "LON CAFE Enoshima", desc: "Japan's first French toast specialty restaurant inside the Samuel Cocking Garden at the top of the island", url: "https://maps.google.com/?q=LON+CAFE+Enoshima+Fujisawa+Kanagawa" }
+        ]
     },
     {
         day: 7, date: "Sunday, May 24", label: "Day 7 — Tokyo Tour & Shopping",
@@ -815,7 +874,12 @@ const days = [
             ]}
         ],
         transport: "Walking tour + transit/taxi to mall",
-        notes: null
+        notes: null,
+        food: [
+            { name: "Daikokuya Tempura", desc: "Tokyo institution since 1887 next to Senso-ji — famous dark sesame-oil tendon bowls, expect a queue", url: "https://maps.google.com/?q=Daikokuya+Tempura+Asakusa+Tokyo" },
+            { name: "Okonomiyaki Sometaro", desc: "Showa-era wooden restaurant since 1937 — cook your own savory pancakes at the table, English menu", url: "https://maps.google.com/?q=Okonomiyaki+Sometaro+Asakusa+Tokyo" },
+            { name: "Asakusa Mugitoro Honten", desc: "Open since 1929 on the Sumida River — specializes in tororo (grated mountain yam) dishes with riverside views", url: "https://maps.google.com/?q=Asakusa+Mugitoro+Honten+Tokyo" }
+        ]
     },
     {
         day: 8, date: "Monday, May 25", label: "Day 8 — Disney Eve",
@@ -837,7 +901,12 @@ const days = [
             ]}
         ],
         transport: "Private transfer booked through Klook",
-        notes: "5 PM Disney tickets on the Disney App."
+        notes: "5 PM Disney tickets on the Disney App.",
+        food: [
+            { name: "Rainforest Cafe (Ikspiari)", desc: "Japan's only Rainforest Cafe — animatronic animals and thunderstorms, huge hit with kids", url: "https://maps.google.com/?q=Rainforest+Cafe+Ikspiari+Maihama+Urayasu" },
+            { name: "Tonkatsu Wako (Ikspiari)", desc: "Well-regarded tonkatsu chain at Ikspiari with a kids' menu — reliable, filling Japanese comfort food", url: "https://maps.google.com/?q=Tonkatsu+Wako+Ikspiari+Maihama" },
+            { name: "Ippudo Ramen (Ikspiari)", desc: "Famous Hakata tonkotsu ramen chain right at the Disney Resort entrance — quick and satisfying", url: "https://maps.google.com/?q=Ippudo+Ramen+Ikspiari+Maihama+Urayasu" }
+        ]
     },
     {
         day: 9, date: "Tuesday, May 26", label: "Day 9 — Tokyo Disneyland",
@@ -855,7 +924,12 @@ const days = [
             ]}
         ],
         transport: "Monorail / walking within resort",
-        notes: null
+        notes: null,
+        food: [
+            { name: "Rainforest Cafe (Ikspiari)", desc: "Japan's only Rainforest Cafe — animatronic animals and thunderstorms, huge hit with kids", url: "https://maps.google.com/?q=Rainforest+Cafe+Ikspiari+Maihama+Urayasu" },
+            { name: "Tonkatsu Wako (Ikspiari)", desc: "Well-regarded tonkatsu chain at Ikspiari with a kids' menu — reliable, filling Japanese comfort food", url: "https://maps.google.com/?q=Tonkatsu+Wako+Ikspiari+Maihama" },
+            { name: "Ippudo Ramen (Ikspiari)", desc: "Famous Hakata tonkotsu ramen chain right at the Disney Resort entrance — quick and satisfying", url: "https://maps.google.com/?q=Ippudo+Ramen+Ikspiari+Maihama+Urayasu" }
+        ]
     },
     {
         day: 10, date: "Wednesday, May 27", label: "Day 10 — DisneySea",
@@ -874,7 +948,12 @@ const days = [
             ]}
         ],
         transport: "Monorail within resort",
-        notes: null
+        notes: null,
+        food: [
+            { name: "Rainforest Cafe (Ikspiari)", desc: "Japan's only Rainforest Cafe — animatronic animals and thunderstorms, huge hit with kids", url: "https://maps.google.com/?q=Rainforest+Cafe+Ikspiari+Maihama+Urayasu" },
+            { name: "Tonkatsu Wako (Ikspiari)", desc: "Well-regarded tonkatsu chain at Ikspiari with a kids' menu — reliable, filling Japanese comfort food", url: "https://maps.google.com/?q=Tonkatsu+Wako+Ikspiari+Maihama" },
+            { name: "Ippudo Ramen (Ikspiari)", desc: "Famous Hakata tonkotsu ramen chain right at the Disney Resort entrance — quick and satisfying", url: "https://maps.google.com/?q=Ippudo+Ramen+Ikspiari+Maihama+Urayasu" }
+        ]
     },
     {
         day: 11, date: "Thursday, May 28", label: "Day 11 — Departure",
@@ -955,6 +1034,18 @@ function renderTimeline(filter = 'all') {
 
         const noteHtml = d.notes ? `<div class="day-note">${d.notes}</div>` : '';
 
+        const foodHtml = d.food ? `
+            <div class="day-food">
+                <div class="day-food-label">Nearby Food Picks</div>
+                <div class="day-food-picks">
+                    ${d.food.map(f => `
+                        <div class="day-food-pick">
+                            <a href="${f.url}" target="_blank" rel="noopener">${f.name}</a>
+                            <span class="day-food-pick-desc">— ${f.desc}</span>
+                        </div>`).join('')}
+                </div>
+            </div>` : '';
+
         el.innerHTML = `
             <div class="day-dot"></div>
             <div class="day-card">
@@ -969,6 +1060,7 @@ function renderTimeline(filter = 'all') {
                     <div class="day-blocks">${blocksHtml}</div>
                     ${transportHtml}
                     ${noteHtml}
+                    ${foodHtml}
                 </div>
             </div>
         `;
